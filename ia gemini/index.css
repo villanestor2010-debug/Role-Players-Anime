@@ -1,0 +1,218 @@
+:root {
+    --couleur_principal : #2b1b1b;
+    --couleur_secondaire : #f2f2f2;
+    --couleur_tertiere : #e63946;
+    --couleur_sous_nav : #457b9d;
+    --couleur_nav : #1d1111;
+    --couleur_carte : #3a2626;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--couleur_principal);
+    color: var(--couleur_secondaire);
+    line-height: 1.6;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--couleur_nav);
+    padding: 1rem 2rem;
+    border-bottom: 3px solid var(--couleur_tertiere);
+    
+}
+
+h1 {
+    font-size: 1.8rem;
+    color: var(--couleur_tertiere);
+    text-transform: uppercase;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.jeux_site span {
+    font-weight: bold;
+}
+
+.colonne_jeux {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.colonne_jeux a, .bouton-connexion, .btn-action {
+    background-color: var(--couleur_tertiere);
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.colonne_jeux a:hover, .bouton-connexion:hover, .btn-action:hover {
+    background-color: #d62828;
+}
+
+.btn-secondaire {
+    background-color: var(--couleur_sous_nav);
+}
+.btn-secondaire:hover {
+    background-color: #2d5a77;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+.welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--couleur_carte);
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 3rem;
+}
+
+.texte-intro {
+    width: 55%;
+}
+
+.texte-intro p {
+    margin-bottom: 1rem;
+}
+
+.image-hero {
+    width: 40%;
+    border-radius: 10px;
+    border: 2px solid var(--couleur_tertiere);
+}
+
+.propose, .Temoignage, .connex {
+    margin-bottom: 3rem;
+}
+
+.Description {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.choix-jeux {
+    background-color: var(--couleur_carte);
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    border-left: 5px solid var(--couleur_sous_nav);
+}
+
+h2, h3 {
+    margin-bottom: 1rem;
+    color: var(--couleur_tertiere);
+}
+
+.grille-personnages {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+.grille-personnages img {
+    height: 150px;
+    border-radius: 8px;
+}
+
+.grille-temoignages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.carte-temoignage {
+    background-color: var(--couleur_nav);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-top: 4px solid var(--couleur_tertiere);
+}
+
+.carte-temoignage strong {
+    display: block;
+    color: var(--couleur_tertiere);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.connecter-box {
+    background-color: var(--couleur_carte);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form_connexion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.input-form {
+    padding: 12px;
+    border-radius: 5px;
+    border: none;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.btn-submit {
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+.inscription-link p {
+    margin-bottom: 10px;
+}
+
+footer {
+    background-color: var(--couleur_nav);
+    color: var(--couleur_secondaire);
+    display: flex;
+    justify-content: space-around;
+    padding: 2rem;
+    border-top: 2px solid var(--couleur_tertiere);
+    flex-wrap: wrap;
+}
+
+.footer-section ul {
+    list-style-type: none;
+    margin-top: 10px;
+}
+
+.foot-titre {
+    font-weight: bold;
+    color: var(--couleur_tertiere);
+    text-transform: uppercase;
+}

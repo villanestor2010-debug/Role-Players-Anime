@@ -1,0 +1,27 @@
+:root {
+    --couleur_principal : #f85757;
+    --couleur_secondaire : #f7c900;
+    --couleur_tertiere : #0848f8;
+    --couleur_sous_nav : rgb(235, 129, 68);
+    --couleur_nav : rgb(230, 54, 23);
+}
+
+body {
+    background-color: var(--couleur_principal);
+}
+
+dialog {
+    font-weight: bolder;
+    font-size: small;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 20%;
+}
+
+a {
+    display: flex;
+     flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}

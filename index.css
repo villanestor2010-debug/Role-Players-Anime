@@ -1,17 +1,19 @@
 
 :root {
-    --couleur_principal : #f85757;
+    --couleur_principal : #f31c1c;
     --couleur_secondaire : #f7c900;
     --couleur_tertiere : #0848f8;
     --couleur_sous_nav : rgb(235, 129, 68);
-    --couleur_nav : rgb(230, 54, 23);
+    --couleur_nav : rgb(236, 62, 31);
 }
 
 
 * {
     background-color: var(--couleur_principal);
     box-sizing: border-box;
-
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    margin: 0;
+    padding: 0;
 }
 
 h1 {
@@ -20,121 +22,127 @@ h1 {
 
 
 .header {
+    position: sticky;
+    top: 0;
     display: flex;
     flex-direction: row;
-    background-color: var(--couleur_nav);
-    margin-bottom: 10%;
+    gap: 1rem;
     justify-content: space-between;
+    align-items: center;
+    background-color: var(--couleur_nav);
+    padding: 1rem;
+    border-bottom: 5px solid var(--couleur_tertiere);
+    border-radius: 5px;
 }
 
-/*  border: solid rgb(255, 0, 0); sur nav pour tester */
+
 .nav {
-   
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
     background-color: var(--couleur_nav);
-    display:grid;
-    text-align: center;
-    margin-left: 40px;
-}
-
-/*    border: solid var(--couleur_tertiere); sur autour des colonne jeux pour tester */
-.colonne_jeux {
-  
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    margin-top: 5%;
-    background-color: var(--couleur_sous_nav);
-}
-
-/*    border: solid var(--couleur_tertiere); autour du jeux texte et des colonne jeux pour tester */
-.jeux_site {
-    background-color: var(--couleur_nav);
-    font-weight: bold;
-    font-size: 1rem;
-    margin-top: 20px;
 }
 
 .RPA {
-    background-color: var(--couleur_sous_nav);
-    height: 20%;
-}
-
-.QS {
-    background-color: var(--couleur_sous_nav);
+    text-decoration: none;
+    font-weight: bold;
+    color: black;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: var(--couleur_secondaire);
+    cursor: pointer;
 }
 
 .connexion {
+    text-decoration: none;
+    font-weight: bold;
+    position:relative;
+    top: 10px;
+    right: 0;
    background-color: var(--couleur_nav);
-   top: 0%;
+   top: 0;
    right: 0;
 }
 
-article {
+section {
+    padding-top: 3rem;
+    margin-bottom: 3rem;
     font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
 .welcome {
     font-size: 1.5rem;
-    margin-bottom: 15%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    align-items: center;
 
 }
 
 .NarutovsSasuke {
-    width: 80%;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.propose {
-        font-size: 1.5rem;
-     margin-bottom: 20%;
-}
-
-.Description {
+.Intro_aux_jeux {
+    border-top: 5px solid var(--couleur_tertiere);
+    border-bottom: 5px solid var(--couleur_tertiere);
+    margin-bottom: 20%;
+    overflow: hidden;
     font-style: oblique;
     font-weight: 100;
     text-align: center;
     margin-bottom: 10%;
 }
 
-.choix_RPA {
-    margin-top: 5%;
-}
-
-.choix_1_jeux {
+/*le titre de jeux est la meme classe que pour le titre qu temoignage des developpeurs*/
+.titre_intro_aux_jeux {
+    font-size: 1.5rem;
     font-weight: bold;
+    padding-bottom: 2rem;
+    justify-content: center;
 }
 
 .prota {
+    justify-content: center;
     display: grid;
-    grid-template-columns: repeat(3, 250px);
+    grid-template-columns: repeat(3, 200px);
     gap: 5px;
 
 }
 
-.choix_2_jeux {
+.button {
+    text-decoration: none;
+     background-color: var(--couleur_tertiere);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
     font-weight: bold;
+    font-size: 16px;
 }
 
-.sama1 {
-    display: grid;
-    grid-template-columns: repeat(1, 250px);
-    justify-content: center;
+.lien_vers_RPA {
+    font-size: 1.2rem;
+    margin-top: 20px;
+    text-align: center;
 }
 
-.sama {
-    margin-top: 5%;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-}
 
 .Temoignage {
-        font-size: 1.5rem;
-     margin-bottom: 20%;
-     width: 100%;
+    Text-align: center;
+    margin-top: 20px;
+    font-size: 1.5rem;
+    width: 100%;
 }
 
 .Tem {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    border: solid black;
 }
 
 .nom {
@@ -143,85 +151,93 @@ article {
     background-color: white;
 }
 
-.Chase {
-    background-color: var(--couleur_tertiere);
-}
-
-.Gabriel {
-    background-color: var(--couleur_tertiere);
-}
-
-.M {
-    background-color: var(--couleur_tertiere);
-}
-
-.connex {
+.dev {
     background-color: white;
-        font-size: 1.5rem;
-     margin-bottom: 15%;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    font-style: italic;
 }
 
-.connecter {
-    background-color: white;
-    font-weight: 100;
-    font-style: oblique;
+.connecter-box {
+    background-color: var(--couleur_nav);
+    padding: 2rem;
+    border-radius: 10px;
     text-align: center;
-    justify-content: center;
-}
-
-.form {
-    margin-top: 2%;
-    background-color: white;
-    display: grid;
-    grid-row: 50px 50px;
-    gap: 10px;
-    width: 720px;
+    max-width: 500px;
+    margin: 0 auto;
 }
 
 .form_connexion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+    background-color: var(--couleur_nav);
+}
+
+.titre_connexion {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1rem;
+    background-color: var(--couleur_nav);
+}
+
+.input-form {
+    padding: 12px;
+    border-radius: 5px;
+    border: none;
+    font-size: 1rem;
+    width: 100%;
     background-color: white;
-    display: grid;
-    justify-content: center;
 }
 
-.pseudo {
-    background-color: white;
-    border: solid black;
+.btn-submit {
+    background-color: var(--couleur_tertiere);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 16px;
+    text-decoration: none;
 }
 
-.pass {
-    background-color: white;
-    border: solid black;
-
-
+.btn-action_btn-secondaire {
+    background-color: var(--couleur_secondaire);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 16px;
+    text-decoration: none;
+}
+.inscription-link  {
+    margin-bottom: 10px;
+    background-color: var(--couleur_nav);
 }
 
-.submit {
-    background-color: rgb(102, 89, 89);
-    border: solid black;
-    font-weight: bolder;
-    font-style: initial;
-}
-
-.inscription {
-    background-color: white;
-    display: grid;
-    justify-content: center;
-    margin-top: 5%;
-}
-
-.vous_avez_pas_de_compte {
-    background-color: white;
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    display: grid;
-    justify-content: center;
-}
 
 footer {
     background-color: blue;
+    padding: 2rem;
+    color: white;
+}
+
+.developper {
+    list-style-type: none;
+    margin: 0;
 }
 
 .foot {
+    padding: 5px;
+    display: block;
+    text-align: center;
     background-color: blue;
     font-weight: bold;
     font-style: oblique;

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Création de compte - RPA</title>
+    <link rel="stylesheet" href="interface_inscription.css">
+</head>
+<body>
+    <main class="box-auth">
+        <h2>Créer un compte RPA</h2>
+        <p>Inscrivez-vous pour rejoindre la plateforme et débuter votre aventure RP.</p>
+        
+        <form action="index.html" class="form-groupe" method="post">
+            <input class="input-form" id="pseudo" name="nom" type="text" placeholder="Votre pseudo" required/>
+            <input class="input-form" id="email" name="email" type="email" placeholder="Votre e-mail" required/>
+            <input class="input-form" id="pass" name="password" type="password" placeholder="Votre mot de passe" required/>
+            <input class="input-form" id="pass_confirm" name="password_confirm" type="password" placeholder="Confirmer le mot de passe" required/>
+            
+            <button type="submit" class="btn-action">Créer mon compte</button>
+        </form>
+
+        <div class="separateur">Déjà un compte ?</div>
+        <a href="interface_connexion.html" class="btn-action btn-secondaire">Se connecter</a>
+        <br><br>
+        <a href="index.html" style="color: #f2f2f2; font-size: 0.9rem;">Retour à l'accueil</a>
+    </main>
+</body>
+</html>

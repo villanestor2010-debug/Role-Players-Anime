@@ -1,0 +1,8 @@
+@import url('interface_connexion.css');
+.confirmation-box {
+    text-align: center;
+    border-top: 5px solid #2ecc71; /* Vert pour indiquer le succès */
+}
+.confirmation-box h2 {
+    color: #2ecc71;
+}
