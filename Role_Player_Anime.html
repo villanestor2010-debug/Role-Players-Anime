@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue des RP — Role Player Anime</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+    <a href="index.html" class="brand-logo">ROLE PLAYER ANIME</a>
+    <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="Role_Player_Anime.html" class="active">RPA</a>
+        <a href="Encyclopedie.html">Encyclopédie</a>
+        <a href="Regles.html">Règles</a>
+    </nav>
+    <a href="interface_connexion.html" class="btn-nav-auth">Connexion / Compte</a>
+</header>
+
+    <main>
+        <section class="section-header">
+            <h1>Catalogue des <span class="gradient-text">Role Plays</span></h1>
+            <p>Explorez les univers disponibles sur RPA. Les arènes ouvrent progressivement afin de garantir un arbitrage et une expérience de qualité.</p>
+        </section>
+
+        <div class="search-bar-wrap">
+            <input type="search" id="search-anime" class="search-input" placeholder="🔍 Rechercher un animé (ex: Naruto, Jujutsu, Demon Slayer)..." onkeyup="filtrerAnimes()">
+        </div>
+
+        <section class="section">
+            <div class="cards-grid" id="catalogue-grid">
+                <article class="anime-card glass-card aura-naruto" data-nom="naruto shippuden shinobi chakra">
+                    <img src="Images/Presentation_Naruto.jpg" alt="Naruto Shippuden">
+                    <span class="status-pill pill-soon">Bientôt disponible</span>
+                    <h3>Naruto Shippuden</h3>
+                    <p style="color: var(--text-muted); font-size: 0.94rem;">Combats shinobi tactiques, gestion du chakra, jutsus emblématiques et examens Chunin arbitrés.</p>
+                    <div class="stats-row">
+                        <span>👥 1 000 inscrits</span>
+                        <span>🟢 50 actifs</span>
+                    </div>
+                    <a href="rp-indisponible.html?anime=Naruto%20Shippuden" class="btn-primary" style="width: 100%;">Se connecter au RP</a>
+                </article>
+
+                <article class="anime-card glass-card aura-jjk" data-nom="jujutsu kaisen exorciste occulte">
+                    <img src="Images/Presentation_Jujutsu_Kaisen.jpg" alt="Jujutsu Kaisen">
+                    <span class="status-pill pill-soon">Bientôt disponible</span>
+                    <h3>Jujutsu Kaisen</h3>
+                    <p style="color: var(--text-muted); font-size: 0.94rem;">Énergie occulte, sorts innés et extensions de territoire dans des affrontements intenses et stratégiques.</p>
+                    <div class="stats-row">
+                        <span>👥 1 000 inscrits</span>
+                        <span>🟢 50 actifs</span>
+                    </div>
+                    <a href="rp-indisponible.html?anime=Jujutsu%20Kaisen" class="btn-primary" style="width: 100%;">Se connecter au RP</a>
+                </article>
+
+                <article class="anime-card glass-card aura-kny" data-nom="demon slayer kimetsu no yaiba souffle">
+                    <img src="Images/Presentation_Demon_Slayer.jpg" alt="Demon Slayer">
+                    <span class="status-pill pill-soon">Bientôt disponible</span>
+                    <h3>Demon Slayer</h3>
+                    <p style="color: var(--text-muted); font-size: 0.94rem;">Maîtrisez les Souffles et affrontez les Lunes Démoniaques dans des duels narratifs à haute tension.</p>
+                    <div class="stats-row">
+                        <span>👥 1 000 inscrits</span>
+                        <span>🟢 50 actifs</span>
+                    </div>
+                    <a href="rp-indisponible.html?anime=Demon%20Slayer" class="btn-primary" style="width: 100%;">Se connecter au RP</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- DEMANDE D'AJOUT -->
+        <section class="section">
+            <div class="form-card glass-card">
+                <h2 class="font-brush gradient-jjk" style="font-size: 1.9rem; margin-bottom: 0.5rem; text-align: center;">Votre animé n'est pas encore là ?</h2>
+                <p style="color: var(--text-muted); text-align: center; margin-bottom: 1.8rem;">
+                    Nous ajoutons d'abord les plus grands shōnen avant d'élargir vers les seinen et isekai. Proposez votre univers !
+                </p>
+                <form action="Demande_Envoyer.html" method="get">
+                    <div class="form-group">
+                        <label for="anime-demande">Nom de l'animé à ajouter</label>
+                        <input type="text" id="anime-demande" name="anime" class="form-control" placeholder="Ex : Bleach, One Piece, Black Clover..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="raison-demande">Pourquoi cet univers mérite sa place sur RPA ?</label>
+                        <textarea id="raison-demande" name="raison" class="form-control" placeholder="Parlez-nous du système de combat, des personnages, de la communauté..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">📩 Envoyer ma demande</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+    <div class="footer-inner">
+        <div>
+            <div class="brand-logo" style="margin-bottom: 0.6rem;">ROLE PLAYER ANIME</div>
+            <p>La plateforme communautaire dédiée au Role Play shōnen : combats arbitrés, encyclopédies d'univers et tournois structurés.</p>
+        </div>
+        <div>
+            <h4>Navigation</h4>
+            <a href="index.html">Accueil</a>
+            <a href="Role_Player_Anime.html">Catalogue des RP</a>
+            <a href="Encyclopedie.html">Encyclopédie</a>
+            <a href="Regles.html">Règlement officiel</a>
+        </div>
+        <div>
+            <h4>Univers</h4>
+            <a href="rp-indisponible.html?anime=Naruto%20Shippuden">Naruto Shippuden</a>
+            <a href="rp-indisponible.html?anime=Jujutsu%20Kaisen">Jujutsu Kaisen</a>
+            <a href="rp-indisponible.html?anime=Demon%20Slayer">Demon Slayer</a>
+        </div>
+        <div>
+            <h4>Crédits du projet</h4>
+            <p><strong>Conception & Développement :</strong> Villa</p>
+            <p><strong>Idée originale :</strong> Chase Revolue</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Role Player Anime (RPA) — Tous droits réservés.
+    </div>
+</footer>
+
+    <script>
+        function filtrerAnimes() {
+            const query = document.getElementById('search-anime').value.toLowerCase();
+            const cards = document.querySelectorAll('#catalogue-grid .anime-card');
+            cards.forEach(card => {
+                const text = (card.dataset.nom + ' ' + card.textContent).toLowerCase();
+                card.style.display = text.includes(query) ? 'flex' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

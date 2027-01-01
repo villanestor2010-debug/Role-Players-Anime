@@ -1,31 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>creation de compte RPA</title>
-    <link rel="stylesheet" href="interface_inscription.css">
+    <title>Inscription — Role Player Anime</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-   <main class="main">
-    <div class="texte_presente">
-        <h2>Créer un compte RPA</h2>
-        <p>Inscrivez-vous pour rejoindre la plateforme et débuter votre aventure RP.</p>
-    </div>
-    <form action="index.html" class="form" method="post">
-        <input class="input_form" id="pseudo" name="nom" type="text" placeholder="Votre pseudo" required/>
-            <input class="input_form" id="email" name="email" type="email" placeholder="Votre e-mail" required/>
-            <input class="input_form" id="pass" name="password" type="password" placeholder="Votre mot de passe" required/>
-            <input class="input_form" id="pass_confirm" name="password_confirm" type="password" placeholder="Confirmer le mot de passe" required/>
-            
-            <button type="submit" class="button">Créer mon compte</button>
-        </form>
+    <header class="header">
+    <a href="index.html" class="brand-logo">ROLE PLAYER ANIME</a>
+    <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="Role_Player_Anime.html">RPA</a>
+        <a href="Encyclopedie.html">Encyclopédie</a>
+        <a href="Regles.html">Règles</a>
+    </nav>
+    <a href="interface_connexion.html" class="btn-nav-auth">Connexion / Compte</a>
+</header>
 
-        <div class="separateur">Déjà un compte ?</div>
-        <a href="interface_connexion.html" class="button button_secondaire">Se connecter</a>
-        <br><br>
-        <a href="index.html" style="color: #f2f2f2; font-size: 0.9rem;">Retour à l'accueil</a>
+    <main>
+        <div class="auth-card glass-card">
+            <h1 class="font-brush gradient-jjk" style="font-size: 2rem; margin-bottom: 0.5rem;">Créer un compte</h1>
+            <p style="color: var(--text-muted); margin-bottom: 1.8rem;">Rejoignez la communauté RPA et préparez vos futurs combats.</p>
+            <form action="index.html" method="get">
+                <div class="form-group">
+                    <label for="pseudo">Pseudo</label>
+                    <input class="form-control" id="pseudo" name="nom" type="text" placeholder="Votre nom de joueur" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input class="form-control" id="email" name="email" type="email" placeholder="exemple@mail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="pass">Mot de passe</label>
+                    <input class="form-control" id="pass" name="password" type="password" placeholder="Créer un mot de passe" required>
+                </div>
+                <div class="form-group">
+                    <label for="pass_confirm">Confirmer le mot de passe</label>
+                    <input class="form-control" id="pass_confirm" name="password_confirm" type="password" placeholder="Répéter le mot de passe" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">Créer mon compte</button>
+            </form>
+            <p style="color: var(--text-muted); margin: 1.4rem 0 0.8rem; font-size: 0.92rem;">Déjà inscrit ?</p>
+            <a href="interface_connexion.html" class="btn-secondary" style="width: 100%;">Se connecter</a>
+        </div>
     </main>
-    </main>
+
+    <footer class="footer">
+    <div class="footer-inner">
+        <div>
+            <div class="brand-logo" style="margin-bottom: 0.6rem;">ROLE PLAYER ANIME</div>
+            <p>La plateforme communautaire dédiée au Role Play shōnen : combats arbitrés, encyclopédies d'univers et tournois structurés.</p>
+        </div>
+        <div>
+            <h4>Navigation</h4>
+            <a href="index.html">Accueil</a>
+            <a href="Role_Player_Anime.html">Catalogue des RP</a>
+            <a href="Encyclopedie.html">Encyclopédie</a>
+            <a href="Regles.html">Règlement officiel</a>
+        </div>
+        <div>
+            <h4>Univers</h4>
+            <a href="rp-indisponible.html?anime=Naruto%20Shippuden">Naruto Shippuden</a>
+            <a href="rp-indisponible.html?anime=Jujutsu%20Kaisen">Jujutsu Kaisen</a>
+            <a href="rp-indisponible.html?anime=Demon%20Slayer">Demon Slayer</a>
+        </div>
+        <div>
+            <h4>Crédits du projet</h4>
+            <p><strong>Conception & Développement :</strong> Villa</p>
+            <p><strong>Idée originale :</strong> Chase Revolue</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Role Player Anime (RPA) — Tous droits réservés.
+    </div>
+</footer>
 </body>
 </html>

@@ -1,0 +1,649 @@
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
+
+:root {
+    --bg-dark: #070910;
+    --bg-panel: rgba(255, 255, 255, 0.055);
+    --bg-panel-hover: rgba(255, 255, 255, 0.09);
+    --border-glass: rgba(255, 255, 255, 0.14);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+
+    /* Trinité Shōnen : Naruto + JJK + KNY */
+    --naruto-orange: #ff6b00;
+    --naruto-gold: #facc15;
+    --jjk-blue: #2563eb;
+    --jjk-purple: #9333ea;
+    --kny-red: #e11d48;
+    --kny-emerald: #10b981;
+
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.65;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Halos lumineux d'ambiance façon auras shōnen */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.35;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    width: 480px;
+    height: 480px;
+    top: -120px;
+    left: -100px;
+    background: radial-gradient(circle, var(--naruto-orange), var(--kny-red));
+}
+
+body::after {
+    width: 520px;
+    height: 520px;
+    bottom: -140px;
+    right: -120px;
+    background: radial-gradient(circle, var(--jjk-blue), var(--jjk-purple));
+}
+
+/* ================= TYPOGRAPHIE ================= */
+.font-brush {
+    font-family: 'Permanent Marker', cursive;
+    letter-spacing: 1px;
+}
+
+.font-tech {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--naruto-gold), var(--naruto-orange), var(--kny-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gradient-jjk {
+    background: linear-gradient(90deg, #60a5fa, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ================= COMPOSANTS LIQUID GLASS ================= */
+.glass-card {
+    background: var(--bg-panel);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-glass);
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.26);
+    background: var(--bg-panel-hover);
+}
+
+/* ================= HEADER & NAVIGATION ================= */
+.header {
+    position: sticky;
+    top: 14px;
+    z-index: 100;
+    max-width: 1220px;
+    margin: 14px auto 0;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(10, 14, 26, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+}
+
+.brand-logo {
+    text-decoration: none;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.55rem;
+    background: linear-gradient(90deg, var(--naruto-gold), var(--naruto-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    white-space: nowrap;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 0.55rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: rgba(255, 107, 0, 0.16);
+    border-color: rgba(255, 107, 0, 0.5);
+    color: var(--naruto-gold);
+}
+
+.btn-nav-auth {
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #070910;
+    background: linear-gradient(135deg, var(--naruto-gold), var(--naruto-orange));
+    padding: 0.6rem 1.15rem;
+    border-radius: 12px;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(255, 107, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-nav-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(255, 107, 0, 0.5);
+}
+
+/* ================= BOUTONS ================= */
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.98rem;
+    padding: 0.85rem 1.65rem;
+    border-radius: 12px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--naruto-orange), var(--kny-red));
+    color: white;
+    box-shadow: 0 8px 25px rgba(255, 107, 0, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(225, 29, 72, 0.45);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-2px);
+}
+
+/* ================= CONTAINERS & SECTIONS ================= */
+main {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+.section {
+    margin-bottom: 4.5rem;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+}
+
+.section-header h1,
+.section-header h2 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    margin-bottom: 0.65rem;
+    line-height: 1.2;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* ================= HERO ACCUEIL ================= */
+.hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 2.5rem;
+    margin-bottom: 4.5rem;
+}
+
+.hero-badge {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.2);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    color: #93c5fd;
+    margin-bottom: 1.2rem;
+}
+
+.hero h1 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+    line-height: 1.15;
+    margin-bottom: 1.1rem;
+}
+
+.hero p {
+    color: #cbd5e1;
+    font-size: 1.08rem;
+    margin-bottom: 1.8rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-visual {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(135deg, rgba(255, 107, 0, 0.2), rgba(37, 99, 235, 0.2));
+}
+
+.hero-visual img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    min-height: 290px;
+}
+
+/* ================= GRILLE DES HÉROS (ACCUEIL) ================= */
+.prota-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.2rem;
+}
+
+.prota-item {
+    padding: 0.6rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.prota-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--naruto-gold);
+}
+
+.prota-item img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 0.45rem;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.prota-item span {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* ================= TÉMOIGNAGE CHASE ================= */
+.story-card {
+    padding: 2.4rem;
+    border: 4px solid var(--naruto-orange);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.story-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+}
+
+.story-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, var(--naruto-orange), var(--jjk-purple));
+    color: white;
+}
+
+.story-card blockquote {
+    color: #e2e8f0;
+    font-size: 1.04rem;
+    font-style: italic;
+}
+
+/* ================= RECHERCHE & CATALOGUE RPA ================= */
+.search-bar-wrap {
+    max-width: 620px;
+    margin: 0 auto 2.5rem;
+}
+
+.search-input {
+    width: 100%;
+    padding: 1rem 1.35rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(15, 23, 42, 0.72);
+    color: white;
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+    border-color: var(--naruto-gold);
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.2);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.75rem;
+}
+
+.anime-card {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.anime-card.aura-naruto {
+    border-top: 3px solid var(--naruto-orange);
+}
+
+.anime-card.aura-jjk {
+    border-top: 3px solid var(--jjk-purple);
+}
+
+.anime-card.aura-kny {
+    border-top: 3px solid var(--kny-emerald);
+}
+
+.anime-card img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.anime-card h3 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.45rem;
+}
+
+.stats-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    background: rgba(0, 0, 0, 0.28);
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+}
+
+.status-pill {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    width: fit-content;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.pill-soon {
+    background: rgba(250, 204, 21, 0.16);
+    color: var(--naruto-gold);
+    border: 1px solid rgba(250, 204, 21, 0.4);
+}
+
+/* ================= FORMULAIRES ================= */
+.form-card {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2.2rem;
+}
+
+.auth-card {
+    max-width: 460px;
+    margin: 3.5rem auto;
+    padding: 2.4rem;
+    text-align: center;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 1.2rem;
+    text-align: left;
+}
+
+.form-group label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #e2e8f0;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(15, 23, 42, 0.78);
+    color: white;
+    font-family: inherit;
+    font-size: 0.98rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-control:focus {
+    border-color: var(--jjk-blue);
+}
+
+textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* ================= RÈGLES ================= */
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+
+.rule-item {
+    padding: 1.35rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rule-item h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    color: var(--naruto-gold);
+    margin-bottom: 0.45rem;
+}
+
+.rule-item.naruto h3 {
+    color: #fb923c;
+}
+
+.rule-item p {
+    font-size: 0.94rem;
+    color: #cbd5e1;
+}
+
+/* ================= PAGE STATUT / INDISPONIBLE / CONFIRMATION ================= */
+.status-box {
+    max-width: 600px;
+    margin: 4rem auto;
+    padding: 3rem 2.2rem;
+    text-align: center;
+}
+
+.status-icon {
+    font-size: 3.4rem;
+    margin-bottom: 1rem;
+}
+
+.status-box h1 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.status-box p {
+    color: #cbd5e1;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(5, 7, 13, 0.88);
+    backdrop-filter: blur(14px);
+    padding: 3rem 1.25rem 1.75rem;
+    margin-top: 3rem;
+}
+
+.footer-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    color: var(--naruto-gold);
+    margin-bottom: 0.85rem;
+}
+
+.footer p,
+.footer a {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.45rem;
+    transition: color 0.2s ease;
+}
+
+.footer a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    color: #64748b;
+    font-size: 0.86rem;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 860px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 1.7rem;
+    }
+
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
