@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#070910">
+    <title>Encyclopédie Naruto — Role Player Anime</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="brand-logo">ROLE PLAYER ANIME</a>
+        <nav class="nav">
+            <a href="index.html">Accueil</a>
+            <a href="Role_Player_Anime.html">RPA</a>
+            <a href="Encyclopedie.html" class="active">Encyclopédie</a>
+            <a href="Regles.html">Règles</a>
+        </nav>
+        <a href="Encyclopedie.html" class="btn-nav-auth">⬅ Tous les univers</a>
+    </header>
+
+    <main>
+        <section class="hero-banner glass-card">
+            <span class="badge-verse">🍥 UNIVERS NARUTO • FICHES DE BASE (SHIPPUDEN)</span>
+            <h1 class="font-brush gradient-text" style="font-size: clamp(1.9rem, 5vw, 2.9rem);">Encyclopédie Naruto</h1>
+            <p style="color:#cbd5e1; margin-top:0.5rem;">Uniquement les 4 personnages de base (Naruto, Sasuke, Kakashi, Sakura) avec leurs techniques de base, simples et offensives — sans transformations.</p>
+            <div class="controls-bar">
+                <input type="search" id="search-perso" class="input-search" placeholder="🔍 Rechercher un personnage ou une technique..." oninput="renderGrid()">
+                <select id="filter-role" class="select-role" onchange="renderGrid()">
+                    <option value="all">Tous les profils</option>
+                    <option value="team7">Équipe 7 (Élèves)</option>
+                    <option value="sensei">Sensei / Jōnin</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="cards-grid" class="perso-grid"></section>
+    </main>
+
+    <div id="fiche-modal" class="modal-backdrop" onclick="if(event.target.id==='fiche-modal') closeModal()">
+        <div class="modal-panel glass-card">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        const FALLBACK = "images/logo_naruto.jpg";
+
+        const BASE_PROFILES = [
+            {
+                id: "naruto-base",
+                nom: "Naruto Uzumaki",
+                role: "team7",
+                statut: "Base Shippuden",
+                image: "Images/Naruto.jpg",
+                prenom: "Naruto",
+                clan: "Uzumaki / Namikaze",
+                affiliation: "Konohagakure",
+                bio: "Shinobi de base de Konoha : clones massifs, feintes et Rasengan.",
+                techniques: [
+                    { nom: "Marche sur l'eau & sur les arbres", type: "Base • Contrôle chakra", description: "Répartition continue du chakra sous les pieds pour se déplacer sur des surfaces verticales ou liquides.", reference: "Fondamentaux académie / Shippuden." },
+                    { nom: "Substitution (Kawarimi no Jutsu)", type: "Simple • Évasion", description: "Échange rapide de position avec un objet ou un tronc pour éviter un coup direct.", reference: "Usage standard tout au long de la série." },
+                    { nom: "Multi-Clonage Supra (Kage Bunshin)", type: "Ninjutsu • Rang B", description: "Crée des clones physiques capables de frapper, tendre des embuscades et transmettre l'expérience.", reference: "Shippuden Ép. 1–2 (vs Kakashi)." },
+                    { nom: "Orbe Tourbillonnant (Rasengan)", type: "Ninjutsu • Rang A", description: "Sphère de chakra comprimé en rotation continue dans la paume, infligeant des dégâts rotatifs.", reference: "Shippuden — Combats de base." },
+                    { nom: "Grand Orbe Tourbillonnant (Ōdama Rasengan)", type: "Ninjutsu • Rang A", description: "Version élargie du Rasengan nécessitant un clone pour stabiliser l'apport de chakra.", reference: "Shippuden — Sauvetage de Gaara." }
+                ]
+            },
+            {
+                id: "sasuke-base",
+                nom: "Sasuke Uchiha",
+                role: "team7",
+                statut: "Base Shippuden",
+                image: "Images/Sasuke.jpg",
+                prenom: "Sasuke",
+                clan: "Uchiha",
+                affiliation: "Konoha / Taka (base)",
+                bio: "Épéiste et utilisateur de Katon/Raiton avec Sharingan de base.",
+                techniques: [
+                    { nom: "Substitution & Shunshin", type: "Base • Mobilité", description: "Déplacement éclair court et permutations rapides pour prendre l'angle mort.", reference: "Shippuden — Repaire d'Orochimaru." },
+                    { nom: "Katon : Boule de Feu Suprême (Gōkakyū)", type: "Ninjutsu • Rang C", description: "Projection d'une large sphère de feu après malaxage de chakra Katon dans la gorge.", reference: "Fondamentaux Uchiha / Shippuden." },
+                    { nom: "Chidori (Mille Oiseaux)", type: "Ninjutsu • Rang A", description: "Concentration de foudre dans la main pour une charge perforante à haute vitesse.", reference: "Shippuden — Pont Tenchi." },
+                    { nom: "Épée Raiton (Chidori Nagashi / Katana)", type: "Kenjutsu • Raiton", description: "Conduction de chakra foudre dans la lame pour trancher ou paralyser au contact.", reference: "Shippuden — vs Team Kakashi." }
+                ]
+            },
+            {
+                id: "kakashi-base",
+                nom: "Kakashi Hatake",
+                role: "sensei",
+                statut: "Jōnin • Base Shippuden",
+                image: "Images/Kakashi.jpg",
+                prenom: "Kakashi",
+                clan: "Hatake",
+                affiliation: "Konohagakure",
+                bio: "Jōnin polyvalent : taijutsu précis, mudras rapides, ninjutsu élémentaires et Sharingan.",
+                techniques: [
+                    { nom: "Taijutsu & Analyse par Sharingan", type: "Base • Combat", description: "Lecture des micro-mouvements et contre-attaques au corps-à-corps sans gaspillage.", reference: "Shippuden Ép. 1–2." },
+                    { nom: "Suiton : Dragon Aqueux", type: "Ninjutsu • Rang B", description: "Manipulation d'eau sous forme de dragon percutant pour contrôler le terrain.", reference: "Répertoire Jōnin / Copie." },
+                    { nom: "Doton : Mur de Terre", type: "Ninjutsu • Défense", description: "Érection rapide d'une barrière rocheuse pour bloquer projectiles et lignes de vue.", reference: "Défense tactique standard." },
+                    { nom: "Éclair Pourfendeur (Raikiri)", type: "Ninjutsu • Rang S", description: "Version concentrée et tranchante du Chidori dédiée aux frappes précises.", reference: "Shippuden — vs Kakuzu / Deidara." }
+                ]
+            },
+            {
+                id: "sakura-base",
+                nom: "Sakura Haruno",
+                role: "team7",
+                statut: "Base Shippuden",
+                image: "Images/Sakura.jpg",
+                prenom: "Sakura",
+                clan: "Haruno",
+                affiliation: "Konohagakure",
+                bio: "Kunoichi médecin à la précision extrême et à la force concentrée.",
+                techniques: [
+                    { nom: "Esquive & Contrôle du Chakra", type: "Base • Précision", description: "Gestion fine du flux de chakra pour l'agilité, les feintes et la lecture des coups.", reference: "Shippuden — Combat contre Sasori." },
+                    { nom: "Poing Surpuissant (Shannarō)", type: "Taijutsu • Chakra", description: "Libération instantanée de chakra au point d'impact pour fissurer le sol ou briser une garde.", reference: "Shippuden — Épreuve des clochettes." },
+                    { nom: "Paume Mystique (Soins de base)", type: "Ninjutsu Médical", description: "Stabilisation des blessures superficielles et traitement des poisons légers.", reference: "Shippuden — Suna / Konoha." }
+                ]
+            }
+        ];
+
+        const getById = id => BASE_PROFILES.find(p => p.id === id);
+
+        function renderGrid() {
+            const q = document.getElementById("search-perso").value.trim().toLowerCase();
+            const role = document.getElementById("filter-role").value;
+            const list = BASE_PROFILES.filter(p => {
+                const matchRole = role === "all" || p.role === role;
+                const hay = `${p.nom} ${p.statut} ${p.bio} ${p.techniques.map(t => t.nom).join(" ")}`.toLowerCase();
+                return matchRole && hay.includes(q);
+            });
+
+            document.getElementById("cards-grid").innerHTML = list.map(p => `
+                <article class="perso-card glass-card" onclick="openModal('${p.id}')">
+                    <div class="perso-thumb"><img src="${p.image}" alt="${p.nom}" loading="lazy" onerror="this.src='${FALLBACK}'"></div>
+                    <div class="perso-bio">
+                        <div class="perso-meta">${p.statut}</div>
+                        <h2>${p.nom}</h2>
+                        <p>${p.bio}</p>
+                        <div class="perso-footer-row"><span>${p.clan}</span><span>${p.techniques.length} tech. →</span></div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function openModal(id) {
+            const p = getById(id);
+            if (!p) return;
+            const techs = p.techniques.map(t => `
+                <div class="tech-card">
+                    <div class="tech-top"><h4>${t.nom}</h4><span class="tech-badge">${t.type}</span></div>
+                    <p style="color:#e2e8f0;font-size:0.93rem;">${t.description}</p>
+                    <div class="tech-ref">📺 Référence : ${t.reference}</div>
+                </div>
+            `).join("");
+
+            document.getElementById("modal-content").innerHTML = `
+                <div class="fiche-header">
+                    <div class="fiche-img-box"><img src="${p.image}" alt="${p.nom}" onerror="this.src='${FALLBACK}'"></div>
+                    <div>
+                        <span class="badge-verse">${p.statut}</span>
+                        <h2 class="font-brush" style="font-size:1.75rem;margin-bottom:0.3rem;">${p.nom}</h2>
+                        <p style="color:#cbd5e1;">${p.bio}</p>
+                        <div class="bio-table">
+                            <div class="bio-cell"><span>Prénom</span><strong>${p.prenom}</strong></div>
+                            <div class="bio-cell"><span>Clan</span><strong>${p.clan}</strong></div>
+                            <div class="bio-cell"><span>Affiliation</span><strong>${p.affiliation}</strong></div>
+                        </div>
+                    </div>
+                </div>
+                <h3 style="font-family:'Space Grotesk',sans-serif;margin-bottom:0.8rem;">⚔️ Techniques de base & simples (${p.techniques.length})</h3>
+                <div class="tech-list">${techs}</div>
+            `;
+            document.getElementById("fiche-modal").classList.add("open");
+        }
+
+        function closeModal() { document.getElementById("fiche-modal").classList.remove("open"); }
+        renderGrid();
+    </script>
+</body>
+</html>

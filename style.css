@@ -112,7 +112,8 @@ body::after {
 
 /* ================= HEADER & NAVIGATION ================= */
 .header {
-    position: sticky;
+
+    position: static;
     top: 14px;
     z-index: 100;
     max-width: 1220px;
@@ -319,7 +320,7 @@ main {
 /* ================= GRILLE DES HÉROS (ACCUEIL) ================= */
 .prota-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 1rem;
     margin-bottom: 2.2rem;
 }
@@ -389,6 +390,22 @@ main {
     font-style: italic;
 }
 
+/* RUBRIQUE DÉBUTANTS */
+.newcomer-card {
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    border-top: 3px solid var(--naruto-gold);
+    text-align: center;
+}
+.newcomer-card h2 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1.65rem, 4.5vw, 2.2rem);
+    margin-bottom: 0.7rem;
+}
+.newcomer-card p { color: #cbd5e1; margin-bottom: 1.4rem; }
+
+
 /* ================= RECHERCHE & CATALOGUE RPA ================= */
 .search-bar-wrap {
     max-width: 620px;
@@ -434,10 +451,12 @@ main {
 }
 
 .anime-card.aura-jjk {
+    display: none;
     border-top: 3px solid var(--jjk-purple);
 }
 
 .anime-card.aura-kny {
+    display: none;
     border-top: 3px solid var(--kny-emerald);
 }
 
@@ -634,16 +653,101 @@ textarea.form-control {
     color: #64748b;
     font-size: 0.86rem;
 }
+/* ================= PAGE ENCYCLOPÉDIE ================= */
+ .hero-banner { padding: 1.8rem; margin-bottom: 1.8rem; }
+        .badge-verse {
+            display: inline-block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(255, 107, 0, 0.18);
+            border: 1px solid rgba(255, 107, 0, 0.45);
+            color: var(--naruto-gold);
+            margin-bottom: 0.75rem;
+        }
+        .controls-bar { display: grid; grid-template-columns: 1fr 250px; gap: 0.85rem; margin-top: 1.2rem; }
+        .input-search, .select-arc {
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-glass);
+            background: rgba(15, 23, 42, 0.88);
+            color: white;
+            font-family: inherit;
+            outline: none;
+            min-height: 46px;
+        }
+        .perso-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 1.4rem; }
+        .perso-card { display: flex; flex-direction: column; overflow: hidden; cursor: pointer; }
+        .perso-thumb { width: 100%; height: 260px; background: rgba(0,0,0,0.45); border-bottom: 1px solid var(--border-glass); overflow: hidden; }
+        .perso-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+        .perso-bio { padding: 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+        .perso-meta { font-size: 0.76rem; color: var(--naruto-gold); font-weight: 700; text-transform: uppercase; }
+        .perso-bio h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.12rem; }
+        .perso-bio p { font-size: 0.88rem; color: var(--text-muted); flex: 1; }
+        .perso-footer-row { display: flex; justify-content: space-between; font-size: 0.8rem; padding-top: 0.6rem; border-top: 1px solid rgba(255,255,255,0.08); }
 
-/* ================= RESPONSIVE ================= */
+        .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(3,5,12,0.85); backdrop-filter: blur(10px); padding: 1rem; overflow-y: auto; }
+        .modal-backdrop.open { display: flex; justify-content: center; align-items: flex-start; }
+        .modal-panel { width: 100%; max-width: 900px; padding: 1.6rem; margin: auto; background: rgba(12,17,31,0.97); }
+        .modal-close { float: right; background: rgba(255,255,255,0.14); border: 1px solid var(--border-glass); color: white; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+        .fiche-header { display: grid; grid-template-columns: 190px 1fr; gap: 1.3rem; align-items: center; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-glass); margin-bottom: 1.2rem; }
+        .fiche-img-box { height: 210px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-glass); }
+        .fiche-img-box img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+        .bio-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin-top: 0.8rem; }
+        .bio-cell { background: rgba(255,255,255,0.04); border: 1px solid var(--border-glass); border-radius: 10px; padding: 0.55rem 0.7rem; font-size: 0.85rem; }
+        .bio-cell span { display: block; color: var(--text-muted); font-size: 0.72rem; }
+        .transfo-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.7rem 0 1.4rem; }
+        .transfo-chip { background: rgba(255,107,0,0.16); border: 1px solid rgba(255,107,0,0.45); color: var(--naruto-gold); padding: 0.45rem 0.8rem; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+        .tech-list { display: flex; flex-direction: column; gap: 0.85rem; }
+        .tech-card { padding: 1rem 1.15rem; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--border-glass); }
+        .tech-top { display: flex; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+        .tech-top h4 { color: var(--naruto-gold); font-family: 'Space Grotesk', sans-serif; }
+        .tech-badge { font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(56,189,248,0.16); color: #7dd3fc; }
+        .tech-ref { margin-top: 0.5rem; font-size: 0.84rem; color: #cbd5e1; background: rgba(0,0,0,0.3); padding: 0.45rem 0.7rem; border-radius: 8px; }
+        .select-role {
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-glass);
+            background: rgba(15, 23, 42, 0.88);
+            color: white;
+            font-family: inherit;
+            outline: none;
+            min-height: 46px;
+        }
+        @media (max-width: 720px) {
+            .controls-bar, .fiche-header { grid-template-columns: 1fr; }
+        }
+
+/* ADAPTATION ANDROID / MOBILE */
 @media (max-width: 860px) {
-    .hero {
-        grid-template-columns: 1fr;
-        padding: 1.7rem;
-    }
-
+    .hero { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.5rem; }
     .header {
-        flex-wrap: wrap;
-        justify-content: center;
+        top: 6px;
+        margin: 8px 10px 0;
+        padding: 0.75rem 0.9rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.65rem;
     }
+    .brand-logo { text-align: center; font-size: 1.35rem; }
+    .nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        gap: 0.35rem;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a { flex: 0 0 auto; font-size: 0.85rem; padding: 0.5rem 0.75rem; }
+    .btn-nav-auth { justify-content: center; width: 100%; }
+}
+
+@media (max-width: 480px) {
+    main { padding: 1.25rem 0.85rem 3rem; }
+    .prota-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary { width: 100%; }
+    .story-card, .newcomer-card, .form-card { padding: 1.35rem; }
 }
